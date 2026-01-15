@@ -1,0 +1,25 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id        Int             @id @default(autoincrement())
+  email     String          @unique
+  name      String?
+  providers UserProvider[]
+}
+
+model UserProvider {
+  id               Int    @id @default(autoincrement())
+  providerStableId String
+  providerName     String
+  userId           Int
+  user             User   @relation(fields: [userId], references: [id])
+
+  @@unique([providerStableId, providerName])
+}
